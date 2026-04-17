@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <base target="_self">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FurniC - Affordable Furniture Philippines</title>
+    <meta name="description" content="FurniC offers stylish and affordable furniture with low prices in Philippine pesos. Shop modern chairs, tables, desks, beds, and more with easy checkout and secure payment.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#2d3748",
+                        accent: "#f56565",
+                        secondary: "#4a5568"
+                    },
+                    spacing: {
+                        "section": "6rem",
+                        "unit": "1rem"
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="min-h-screen bg-gray-50 font-sans">
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <a href="#home" class="text-2xl font-bold text-primary hover:text-accent">FurniC</a>
+            <nav>
+                <ul id="nav-menu" class="flex gap-6"></ul>
+            </nav>
+            <div class="flex items-center gap-4">
+                <button id="cart-toggle" class="bg-gray-200 hover:bg-gray-300 px-3 py-2 rounded-full">
+                    <i class="fas fa-shopping-cart text-primary"></i>
+                </button>
+                <button id="user-menu" class="bg-gray-200 hover:bg-gray-300 px-3 py-2 rounded-full">
+                    <i class="fas fa-user text-primary"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Banner -->
+        <section id="home" class="bg-gradient-to-r from-gray-900 to-gray-800 text-white py-16 px-4">
+            <div class="container mx-auto text-center">
+                <h1 class="text-4xl md:text-5xl font-bold mb-4">Stylish Furniture at Low Prices</h1>
+                <p class="text-xl mb-8">Premium quality furniture affordable for every Filipino home. Prices in Philippine pesos.</p>
+                <button id="shop-now-btn" class="bg-accent hover:bg-red-600 text-white font-bold py-3 px-8 rounded-lg text-lg transition">Shop Now</button>
+            </div>
+        </section>
+
+        <!-- Featured Products -->
+        <section id="products" class="container mx-auto px-4 py-section">
+            <h2 class="text-3xl font-bold text-center mb-12 text-primary">Featured Products</h2>
+            <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="bg-white py-section px-4">
+            <div class="container mx-auto">
+                <h2 class="text-3xl font-bold text-center mb-8 text-primary">About FurniC</h2>
+                <div class="max-w-3xl mx-auto text-center">
+                    <p class="text-lg text-gray-700 mb-6">FurniC is dedicated to providing high-quality, affordable furniture to Filipino homes. We believe everyone deserves beautiful, functional furniture without breaking the bank.</p>
+                    <p class="text-lg text-gray-700">With over 8 years of experience, we source materials locally and design pieces that fit modern Filipino lifestyles.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section class="bg-gray-100 py-section px-4">
+            <div class="container mx-auto">
+                <h2 class="text-3xl font-bold text-center mb-12 text-primary">Customer Reviews</h2>
+                <div id="testimonials-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            </div>
+        </section>
+
+        <!-- Add Review Form -->
+        <section id="contact" class="container mx-auto px-4 py-section">
+            <h2 class="text-3xl font-bold mb-8 text-primary">Rate & Review</h2>
+            <div class="max-w-lg mx-auto bg-white p-6 rounded-lg shadow-md">
+                <form id="review-form">
+                    <div class="mb-4">
+                        <label class="block mb-2 font-medium">Product</label>
+                        <select id="product-select" class="w-full border border-gray-300 rounded p-3"></select>
+                    </div>
+                    <div class="mb-4">
+                        <label class="block mb-2 font-medium">Rating (1-5)</label>
+                        <select id="rating-select" class="w-full border border-gray-300 rounded p-3">
+                            <option value="5">5 - Excellent</option>
+                            <option value="4">4 - Good</option>
+                            <option value="3">3 - Average</option>
+                            <option value="2">2 - Fair</option>
+                            <option value="1">1 - Poor</option>
+                        </select>
+                    </div>
+                    <div class="mb-6">
+                        <label class="block mb-2 font-medium">Comment</label>
+                        <textarea id="comment-input" class="w-full border border-gray-300 rounded p-3 h-24" placeholder="Share your experience"></textarea>
+                    </div>
+                    <button type="submit" class="bg-primary hover:bg-gray-800 text-white font-bold py-3 px-6 rounded w-full">Submit Review</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-primary text-white py-12 px-4">
+        <div class="container mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Contact</h3>
+                    <ul id="contact-list"></ul>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Links</h3>
+                    <ul id="footer-links"></ul>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Social Media</h3>
+                    <ul id="social-list" class="flex gap-4"></ul>
+                </div>
+            </div>
+            <div class="mt-12 text-center text-gray-400">
+                <p>© 2023 FurniC Furniture Store. All prices in Philippine pesos.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Shopping Cart Modal -->
+    <div id="cart-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden">
+        <div class="absolute right-0 top-0 h-full w-96 bg-white shadow-lg overflow-y-auto">
+            <div class="p-6">
+                <h3 class="text-2xl font-bold mb-6">Shopping Cart</h3>
+                <div id="cart-items"></div>
+                <div class="mt-8 border-t pt-6">
+                    <p class="font-bold mb-2">Total: <span id="cart-total">₱0</span></p>
+                    <button id="checkout-btn" class="bg-accent hover:bg-red-600 text-white font-bold py-3 px-6 rounded w-full mb-3">Proceed to Checkout</button>
+                    <button id="close-cart" class="bg-gray-300 hover:bg-gray-400 text-primary font-bold py-3 px-6 rounded w-full">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div id="checkout-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden">
+        <div class="absolute inset-0 flex items-center justify-center">
+            <div class="bg-white w-full max-w-lg p-8 rounded-lg shadow-xl">
+                <h3 class="text-2xl font-bold mb-6">Checkout & Payment</h3>
+                <form id="payment-form">
+                    <div class="mb-4">
+                        <label class="block mb-2 font-medium">Full Name</label>
+                        <input type="text" class="w-full border border-gray-300 rounded p-3" required>
+                    </div>
+                    <div class="mb-4">
+                        <label class="block mb-2 font-medium">Address</label>
+                        <input type="text" class="w-full border border-gray-300 rounded p-3" required>
+                    </div>
+                    <div class="mb-4">
+                        <label class="block mb-2 font-medium">Payment Method</label>
+                        <select class="w-full border border-gray-300 rounded p-3">
+                            <option>Credit/Debit Card</option>
+                            <option>GCash</option>
+                            <option>PayPal</option>
+                            <option>Bank Transfer</option>
+                        </select>
+                    </div>
+                    <div class="mb-8">
+                        <label class="block mb-2 font-medium">Card Details</label>
+                        <input type="text" class="w-full border border-gray-300 rounded p-3" placeholder="Card Number">
+                    </div>
+                    <div class="flex gap-4">
+                        <button type="submit" class="bg-accent hover:bg-red-600 text-white font-bold py-3 px-6 rounded flex-1">Pay Now</button>
+                        <button id="close-checkout" class="bg-gray-300 hover:bg-gray-400 text-primary font-bold py-3 px-6 rounded flex-1">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // DATA LAYER - Centralized content arrays
+        const navigationItems = [
+            { "label": "Home", "href": "#home" },
+            { "label": "Products", "href": "#products" },
+            { "label": "About", "href": "#about" },
+            { "label": "Contact", "href": "#contact" }
+        ];
+
+        const products = [
+            {
+                "id": 1,
+                "name": "Modern Wood Chair",
+                "price": "₱1,299",
+                "description": "Ergonomic wooden chair with cushioned seat, perfect for dining or office.",
+                "image": "images/woodenchair.jpg",
+                "alt": "Modern wooden chair with cushion"
+            },
+            {
+                "id": 2,
+                "name": "Coffee Table",
+                "price": "₱2,499",
+                "description": "Round coffee table with tempered glass top and metal legs.",
+                "image": "images/coffeetable.jpg",
+                "alt": "Round glass coffee table"
+            },
+            {
+                "id": 3,
+                "name": "Office Desk",
+                "price": "₱3,899",
+                "description": "Large office desk with storage drawers and cable management.",
+                "image": "images/officetable.jpg",
+                "alt": "Large wooden office desk"
+            },
+            {
+                "id": 4,
+                "name": "Sofa Bed",
+                "price": "₱5,999",
+                "description": "Convertible sofa bed with removable cushions and sturdy frame.",
+                "image": "images/sofabed.jpg",
+                "alt": "Convertible sofa bed"
+            },
+            {
+                "id": 5,
+                "name": "Bookshelf",
+                "price": "₱1,899",
+                "description": "Five-tier bookshelf made from sustainable pine wood.",
+                "image": "images/bookshelf.jpg",
+                "alt": "Five-tier wooden bookshelf"
+            },
+            {
+                "id": 6,
+                "name": "Dining Set",
+                "price": "₱4,299",
+                "description": "4‑seat dining set with table and matching chairs.",
+                "image": "images/dining.jpg",
+                "alt": "Dining table with four chairs"
+            },
+            {
+                "id": 7,
+                "name": "Nightstand",
+                "price": "₱999",
+                "description": "Compact nightstand with drawer and shelf for bedroom.",
+                "image": "images/nightstand.jpg",
+                "alt": "Compact bedroom nightstand"
+            },
+            {
+                "id": 8,
+                "name": "Wall Cabinet",
+                "price": "₱2,199",
+                "description": "Wall-mounted cabinet with glass doors and LED lighting.",
+                "image": "images/wallcabinet.jpg",
+                "alt": "Wall-mounted glass cabinet"
+            }
+        ];
+
+        const testimonials = [
+            {
+                "user": "Maria Santos",
+                "rating": 5,
+                "comment": "The chair is comfortable and the price is very affordable. Delivery was fast.",
+                "product": "Modern Wood Chair"
+            },
+            {
+                "user": "Juan Dela Cruz",
+                "rating": 4,
+                "comment": "Good quality desk, sturdy and looks professional. Could be a bit bigger.",
+                "product": "Office Desk"
+            },
+            {
+                "user": "Ana Reyes",
+                "rating": 5,
+                "comment": "Love my new sofa bed! It's perfect for my small apartment.",
+                "product": "Sofa Bed"
+            },
+            {
+                "user": "Robert Lim",
+                "rating": 4,
+                "comment": "Bookshelf holds all my books well. Finish is nice.",
+                "product": "Bookshelf"
+            },
+            {
+                "user": "Lisa Garcia",
+                "rating": 5,
+                "comment": "Dining set transformed our kitchen. Family meals are now cozy.",
+                "product": "Dining Set"
+            },
+            {
+                "user": "Carlos Tan",
+                "rating": 3,
+                "comment": "Nightstand is okay, drawer is a bit tight. Price is low though.",
+                "product": "Nightstand"
+            }
+        ];
+
+        const contactInfo = [
+            { "type": "Email", "value": "support@furnic.ph" },
+            { "type": "Phone", "value": "+63 2 1234 5678" },
+            { "type": "Address", "value": "Quezon City, Metro Manila" }
+        ];
+
+        const footerLinks = [
+            { "label": "Terms & Conditions", "href": "#terms" },
+            { "label": "Privacy Policy", "href": "#privacy" },
+            { "label": "Return Policy", "href": "#returns" },
+            { "label": "Shipping Info", "href": "#shipping" }
+        ];
+
+        const socialLinks = [
+            { "icon": "fab fa-facebook", "href": "#facebook", "label": "Facebook" },
+            { "icon": "fab fa-instagram", "href": "#instagram", "label": "Instagram" },
+            { "icon": "fab fa-twitter", "href": "#twitter", "label": "Twitter" },
+            { "icon": "fab fa-youtube", "href": "#youtube", "label": "YouTube" }
+        ];
+
+        // Shopping cart state
+        let cart = [];
+        let cartTotal = 0;
+
+        // RENDER FUNCTIONS (data‑driven)
+        function renderNavItems(items) {
+            return items.map(item => "<li><a href=\"" + item.href + "\" class=\"text-gray-700 hover:text-accent font-medium\">" + item.label + "</a></li>").join("");
+        }
+
+        function renderProducts(items) {
+            return items.map(item => `
+                <div class="bg-white rounded-lg shadow-md p-4 hover:shadow-lg transition">
+                    <img src="${item.image}" alt="${item.alt}" class="w-full h-48 object-cover rounded-md mb-4" loading="lazy">
+                    <h3 class="font-bold text-lg mb-2">${item.name}</h3>
+                    <p class="text-gray-600 mb-3">${item.description}</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-accent font-bold text-xl">${item.price}</span>
+                        <button class="add-to-cart bg-primary hover:bg-gray-800 text-white py-2 px-4 rounded" data-id="${item.id}" data-name="${item.name}" data-price="${item.price.replace("₱", "").replace(",", "")}">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        function renderTestimonials(items) {
+            return items.map(item => `
+                <div class="bg-white rounded-lg shadow p-6">
+                    <div class="flex items-center mb-4">
+                        <div class="text-accent">
+                            ${"★".repeat(item.rating)}${"☆".repeat(5 - item.rating)}
+                        </div>
+                        <span class="ml-2 font-bold">${item.user}</span>
+                    </div>
+                    <p class="text-gray-700 mb-3">"${item.comment}"</p>
+                    <p class="text-gray-500 text-sm">Product: ${item.product}</p>
+                </div>
+            `).join("");
+        }
+
+        function renderContact(items) {
+            return items.map(item => `<li class="mb-2"><strong>${item.type}:</strong> ${item.value}</li>`).join("");
+        }
+
+        function renderFooterLinks(items) {
+            return items.map(item => `<li class="mb-2"><a href="${item.href}" class="hover:text-accent">${item.label}</a></li>`).join("");
+        }
+
+        function renderSocialLinks(items) {
+            return items.map(item => `<li><a href="${item.href}" class="text-2xl hover:text-accent"><i class="${item.icon}"></i></a></li>`).join("");
+        }
+
+        function renderCartItems(items) {
+            if (items.length === 0) return "<p class=\"text-gray-500\">Your cart is empty.</p>";
+            return items.map(item => `
+                <div class="border-b py-4 flex items-center">
+                    <div class="flex-1">
+                        <h4 class="font-bold">${item.name}</h4>
+                        <p class="text-gray-600">₱${item.price.toLocaleString()}</p>
+                    </div>
+                    <button class="remove-item text-red-500 hover:text-red-700 ml-4" data-id="${item.id}">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+            `).join("");
+        }
+
+        function renderProductOptions(items) {
+            return items.map(item => `<option value="${item.id}">${item.name}</option>`).join("");
+        }
+
+        // DOM Injection
+        document.getElementById("nav-menu").innerHTML = renderNavItems(navigationItems);
+        document.getElementById("products-grid").innerHTML = renderProducts(products);
+        document.getElementById("testimonials-container").innerHTML = renderTestimonials(testimonials);
+        document.getElementById("contact-list").innerHTML = renderContact(contactInfo);
+        document.getElementById("footer-links").innerHTML = renderFooterLinks(footerLinks);
+        document.getElementById("social-list").innerHTML = renderSocialLinks(socialLinks);
+        document.getElementById("product-select").innerHTML = renderProductOptions(products);
+
+        // Event Delegation & Interactive Logic
+        document.addEventListener("click", function(event) {
+            const target = event.target;
+            const link = target.closest("a[href^=\"#\"]");
+
+            // Navigation links (smooth scroll)
+            if (link) {
+                event.preventDefault();
+                const href = link.getAttribute("href");
+                const section = document.querySelector(href);
+                if (section) {
+                    section.scrollIntoView({ behavior: "smooth", block: "start" });
+                }
+            }
+
+            // Add to Cart
+            if (target.classList.contains("add-to-cart")) {
+                const id = parseInt(target.dataset.id);
+                const name = target.dataset.name;
+                const price = parseInt(target.dataset.price);
+
+                const existing = cart.find(item => item.id === id);
+                if (!existing) {
+                    cart.push({ id, name, price });
+                    cartTotal += price;
+                }
+
+                updateCartDisplay();
+            }
+
+            // Remove from Cart
+            if (target.classList.contains("remove-item")) {
+                const id = parseInt(target.dataset.id);
+                const itemIndex = cart.findIndex(item => item.id === id);
+                if (itemIndex >= 0) {
+                    cartTotal -= cart[itemIndex].price;
+                    cart.splice(itemIndex, 1);
+                }
+                updateCartDisplay();
+            }
+
+            // Cart toggle
+            if (target.id === "cart-toggle" || target.closest("#cart-toggle")) {
+                document.getElementById("cart-modal").classList.remove("hidden");
+            }
+
+            // Close cart
+            if (target.id === "close-cart") {
+                document.getElementById("cart-modal").classList.add("hidden");
+            }
+
+            // Checkout button
+            if (target.id === "checkout-btn") {
+                document.getElementById("cart-modal").classList.add("hidden");
+                document.getElementById("checkout-modal").classList.remove("hidden");
+            }
+
+            // Close checkout
+            if (target.id === "close-checkout") {
+                document.getElementById("checkout-modal").classList.add("hidden");
+            }
+
+            // Shop Now button
+            if (target.id === "shop-now-btn") {
+                const productsSection = document.querySelector("#products");
+                if (productsSection) {
+                    productsSection.scrollIntoView({ behavior: "smooth", block: "start" });
+                }
+            }
+        });
+
+        // Review form submission
+        document.getElementById("review-form").addEventListener("submit", function(event) {
+            event.preventDefault();
+            const productId = parseInt(document.getElementById("product-select").value);
+            const rating = parseInt(document.getElementById("rating-select").value);
+            const comment = document.getElementById("comment-input").value.trim();
+            const productName = products.find(p => p.id === productId).name;
+
+            const newReview = {
+                user: "You",
+                rating,
+                comment,
+                product: productName
+            };
+
+            testimonials.push(newReview);
+            document.getElementById("testimonials-container").innerHTML = renderTestimonials(testimonials);
+
+            alert("Thank you for your review!");
+            document.getElementById("comment-input").value = "";
+        });
+
+        // Payment form submission
+        document.getElementById("payment-form").addEventListener("submit", function(event) {
+            event.preventDefault();
+            alert("Payment submitted successfully! Your order is being processed.");
+            cart = [];
+            cartTotal = 0;
+            updateCartDisplay();
+            document.getElementById("checkout-modal").classList.add("hidden");
+        });
+
+        function updateCartDisplay() {
+            document.getElementById("cart-items").innerHTML = renderCartItems(cart);
+            document.getElementById("cart-total").textContent = "₱" + cartTotal.toLocaleString();
+        }
+    </script>
+</body>
+</html>
